@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-border: #e2e8f0;
+  
+  --text-main: #0f172a;
+  --text-slate-300: #94a3b8;
+  --text-slate-400: #64748b;
+  --text-slate-500: #475569;
+  --text-slate-600: #334155;
+  
+  --color-green-dim: #dcfce7;
+  --color-red-dim: #fee2e2;
+  --color-yellow-dim: #fef3c7;
+  --color-blue-dim: #dbeafe;
+}
+
+.dark {
+  --bg-primary: #0f1117;
+  --bg-secondary: #1a1d2e;
+  --bg-card: #1e2235;
+  --bg-border: #2a2d3e;
+  
+  --text-main: #ffffff;
+  --text-slate-300: #cbd5e1;
+  --text-slate-400: #94a3b8;
+  --text-slate-500: #64748b;
+  --text-slate-600: #475569;
+  
+  --color-green-dim: #166534;
+  --color-red-dim: #7f1d1d;
+  --color-yellow-dim: #78350f;
+  --color-blue-dim: #1e3a5f;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--bg-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+}
+@keyframes pulse-yellow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.pulse-red    { animation: pulse-red 1.8s infinite; }
+.pulse-yellow { animation: pulse-yellow 2.2s infinite; }
+.fade-in      { animation: fadeIn 0.2s ease; }
+
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .sidebar-footer-text { display: none; }
+.sidebar-collapsed { width: 64px !important; }
+
+@media print {
+  .sidebar, .topbar, .no-print { display: none !important; }
+  .main-content { margin: 0 !important; padding: 0 !important; }
+  body { background: white !important; color: black !important; }
+}
